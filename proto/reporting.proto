@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "github.com/remake/shared/pb";
+
+// Reporting and Analytics messages
+// This file is kept for backward compatibility
+// Main reporting definitions are now in form.proto
+
+import "proto/form.proto";
+
+// Aliases for backward compatibility
+using Report = proto.Report;
+using ReportConfig = proto.ReportConfig;
+using CreateReportRequest = proto.CreateReportRequest;
+using UpdateReportRequest = proto.UpdateReportRequest;
+using GetReportRequest = proto.GetReportRequest;
+using DeleteReportRequest = proto.DeleteReportRequest;
+using ListReportsRequest = proto.ListReportsRequest;
+using GenerateReportRequest = proto.GenerateReportRequest;
+using ReportResponse = proto.ReportResponse;
+using ReportsListResponse = proto.ReportsListResponse;
+using GeneratedReportResponse = proto.GeneratedReportResponse;
+using Webhook = proto.Webhook;
+using CreateWebhookRequest = proto.CreateWebhookRequest;
+using UpdateWebhookRequest = proto.UpdateWebhookRequest;
+using DeleteWebhookRequest = proto.DeleteWebhookRequest;
+using ListWebhooksRequest = proto.ListWebhooksRequest;
+using TestWebhookRequest = proto.TestWebhookRequest;
+using WebhookResponse = proto.WebhookResponse;
+using WebhooksListResponse = proto.WebhooksListResponse;
+using Folder = proto.Folder;
+using CreateFolderRequest = proto.CreateFolderRequest;
+using UpdateFolderRequest = proto.UpdateFolderRequest;
+using DeleteFolderRequest = proto.DeleteFolderRequest;
+using ListFoldersRequest = proto.ListFoldersRequest;
+using FolderResponse = proto.FolderResponse;
+using FoldersListResponse = proto.FoldersListResponse;
+using FormAnalytics = proto.FormAnalytics;
+using GetAnalyticsRequest = proto.GetAnalyticsRequest;
+using AnalyticsResponse = proto.AnalyticsResponse;

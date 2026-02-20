@@ -1,0 +1,108 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+main
+bin/
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.txt
+coverage.html
+cover.out
+
+# Dependency directories
+vendor/
+node_modules/
+
+# Go workspace file
+go.work
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated protobuf files
+shared/pb/*.pb.go
+
+# Test coverage
+htmlcov/
+.coverage
+.coverage.*
+.tox/
+.nox/
+
+# Test results
+test-results/
+test-output/
+junit/
+*.xml
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# Build artifacts
+build/
+dist/
+target/
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads
+uploads/
+uploads-test/
+
+# Secrets
+*.pem
+*.key
+*.crt
+secrets/
+
+# Local configuration
+config.local.json
+settings.local.json
+
+# Mock data
+mock-data/
+test-data/
+
+# Profiling
+*.prof
+*.pprof
+
+# Race detector
+race.log

@@ -1,0 +1,125 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: remake-postgres
+    environment:
+      POSTGRES_DB: remake
+      POSTGRES_USER: remake
+      POSTGRES_PASSWORD: remake
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - remake-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U remake"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MySQL Database (alternative)
+  mysql:
+    image: mysql:8.0
+    container_name: remake-mysql
+    environment:
+      MYSQL_DATABASE: remake
+      MYSQL_USER: remake
+      MYSQL_PASSWORD: remake
+      MYSQL_ROOT_PASSWORD: remake
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - remake-network
+    profiles:
+      - mysql
+
+  # Form Builder Service
+  form-service:
+    build:
+      context: ../..
+      dockerfile: deployments/docker/Dockerfile
+      target: form-service
+    container_name: remake-form-service
+    environment:
+      - GRPC_PORT=50051
+      - DB_DRIVER=postgres
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=remake
+      - DB_PASSWORD=remake
+      - DB_NAME=remake
+      - DB_SSLMODE=disable
+      - LOG_LEVEL=info
+      - LOG_FORMAT=json
+    ports:
+      - "50051:50051"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - remake-network
+    restart: unless-stopped
+
+  # Reporting Service
+  reporting-service:
+    build:
+      context: ../..
+      dockerfile: deployments/docker/Dockerfile
+      target: reporting-service
+    container_name: remake-reporting-service
+    environment:
+      - GRPC_PORT=50053
+      - DB_DRIVER=postgres
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=remake
+      - DB_PASSWORD=remake
+      - DB_NAME=remake
+      - DB_SSLMODE=disable
+      - LOG_LEVEL=info
+      - LOG_FORMAT=json
+    ports:
+      - "50053:50053"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - remake-network
+    restart: unless-stopped
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ../..
+      dockerfile: deployments/docker/Dockerfile
+      target: api-gateway
+    container_name: remake-api-gateway
+    environment:
+      - SERVER_PORT=8080
+      - FORM_SERVICE_ADDR=form-service:50051
+      - SUBMISSION_SERVICE_ADDR=form-service:50051
+      - REPORTING_SERVICE_ADDR=reporting-service:50053
+      - LOG_LEVEL=info
+      - LOG_FORMAT=json
+    ports:
+      - "8080:8080"
+    depends_on:
+      - form-service
+      - reporting-service
+    networks:
+      - remake-network
+    restart: unless-stopped
+
+networks:
+  remake-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  mysql_data:

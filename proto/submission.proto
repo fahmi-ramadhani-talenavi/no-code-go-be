@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "github.com/remake/shared/pb";
+
+// Submission data and related messages
+// This file is kept for backward compatibility
+// Main submission definitions are now in form.proto
+
+import "proto/form.proto";
+
+// Aliases for backward compatibility
+using Submission = proto.Submission;
+using CreateSubmissionRequest = proto.CreateSubmissionRequest;
+using UpdateSubmissionRequest = proto.UpdateSubmissionRequest;
+using GetSubmissionRequest = proto.GetSubmissionRequest;
+using DeleteSubmissionRequest = proto.DeleteSubmissionRequest;
+using ListSubmissionsRequest = proto.ListSubmissionsRequest;
+using BulkSubmissionsRequest = proto.BulkSubmissionsRequest;
+using SubmissionResponse = proto.SubmissionResponse;
+using SubmissionsListResponse = proto.SubmissionsListResponse;
+using SubmissionStats = proto.SubmissionStats;
+using SubmissionStatsResponse = proto.SubmissionStatsResponse;
+using ExportSubmissionsRequest = proto.ExportSubmissionsRequest;
+using GeneratedReportResponse = proto.GeneratedReportResponse;

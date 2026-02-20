@@ -1,0 +1,665 @@
+{
+  "info": {
+    "name": "Remake Form Builder API",
+    "description": "No-Code Form Builder & Dynamic Buffer System - Complete API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "2.0.0"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "your-api-key-here",
+      "type": "string"
+    },
+    {
+      "key": "form_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "submission_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "buffer_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "chart_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "dashboard_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Forms",
+      "item": [
+        {
+          "name": "Create Contact Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Contact Form\",\n  \"description\": \"Get in touch with our team\",\n  \"type\": \"FORM_TYPE_CLASSIC\",\n  \"config\": {\n    \"language\": \"en\",\n    \"show_progress_bar\": false,\n    \"auto_save\": true,\n    \"submit_action\": \"show_message\",\n    \"thank_you_message\": \"Thank you for contacting us! We'll get back to you within 24 hours.\"\n  },\n  \"limits\": {\n    \"limit_submissions\": false,\n    \"prevent_duplicate_submission\": true,\n    \"require_login\": false\n  },\n  \"fields\": [\n    {\n      \"type\": \"textbox\",\n      \"name\": \"fullname\",\n      \"label\": \"Full Name\",\n      \"placeholder\": \"Enter your full name\",\n      \"required\": true,\n      \"order\": 1,\n      \"col_span\": 12,\n      \"validations\": {\n        \"min_length\": \"2\",\n        \"max_length\": \"100\"\n      }\n    },\n    {\n      \"type\": \"email\",\n      \"name\": \"email\",\n      \"label\": \"Email Address\",\n      \"placeholder\": \"your@email.com\",\n      \"required\": true,\n      \"order\": 2,\n      \"col_span\": 12\n    },\n    {\n      \"type\": \"phone\",\n      \"name\": \"phone\",\n      \"label\": \"Phone Number\",\n      \"placeholder\": \"+1 (555) 123-4567\",\n      \"required\": false,\n      \"order\": 3,\n      \"col_span\": 6\n    },\n    {\n      \"type\": \"dropdown\",\n      \"name\": \"subject\",\n      \"label\": \"Subject\",\n      \"required\": true,\n      \"order\": 4,\n      \"col_span\": 6,\n      \"choices\": [\n        \"General Inquiry\",\n        \"Technical Support\",\n        \"Sales Question\",\n        \"Billing Issue\",\n        \"Partnership Opportunity\",\n        \"Other\"\n      ]\n    },\n    {\n      \"type\": \"textarea\",\n      \"name\": \"message\",\n      \"label\": \"Message\",\n      \"placeholder\": \"Tell us how we can help...\",\n      \"required\": true,\n      \"order\": 5,\n      \"col_span\": 12,\n      \"validations\": {\n        \"min_length\": \"10\",\n        \"max_length\": \"2000\"\n      }\n    }\n  ],\n  \"theme\": {\n    \"background_color\": \"#f8f9fa\",\n    \"form_background\": \"#ffffff\",\n    \"text_color\": \"#333333\",\n    \"label_color\": \"#555555\",\n    \"field_background\": \"#ffffff\",\n    \"button_color\": \"#007bff\",\n    \"button_text_color\": \"#ffffff\",\n    \"font_family\": \"Arial, sans-serif\",\n    \"border_color\": \"#dddddd\",\n    \"border_radius\": \"4px\"\n  },\n  \"tags\": [\"contact\", \"support\", \"inquiry\"],\n  \"category\": \"business\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/forms",
+              "host": ["{{base_url}}"],
+              "path": ["forms"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Response has form id\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.form.id).to.exist;",
+                  "    pm.collectionVariables.set(\"form_id\", jsonData.form.id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Employee Leave Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Employee Leave Request\",\n  \"description\": \"Form pengajuan cuti karyawan\",\n  \"type\": \"FORM_TYPE_CLASSIC\",\n  \"fields\": [\n    {\n      \"type\": \"textbox\",\n      \"name\": \"employee_name\",\n      \"label\": \"Nama Karyawan\",\n      \"required\": true,\n      \"order\": 1,\n      \"validations\": {\"min_length\": \"3\", \"max_length\": \"100\"}\n    },\n    {\n      \"type\": \"textbox\",\n      \"name\": \"employee_id\",\n      \"label\": \"NIK\",\n      \"required\": true,\n      \"order\": 2,\n      \"validations\": {\"pattern\": \"^[0-9]{16}$\"}\n    },\n    {\n      \"type\": \"dropdown\",\n      \"name\": \"department\",\n      \"label\": \"Departemen\",\n      \"required\": true,\n      \"order\": 3,\n      \"choices\": [\"IT\", \"HR\", \"Finance\", \"Marketing\", \"Operations\", \"Sales\"]\n    },\n    {\n      \"type\": \"radio\",\n      \"name\": \"leave_type\",\n      \"label\": \"Jenis Cuti\",\n      \"required\": true,\n      \"order\": 4,\n      \"choices\": [\n        \"Annual Leave (Cuti Tahunan)\",\n        \"Sick Leave (Cuti Sakit)\",\n        \"Maternity Leave (Cuti Melahirkan)\",\n        \"Unpaid Leave (Cuti Tanpa Upah)\"\n      ]\n    },\n    {\n      \"type\": \"date\",\n      \"name\": \"start_date\",\n      \"label\": \"Tanggal Mulai\",\n      \"required\": true,\n      \"order\": 5\n    },\n    {\n      \"type\": \"date\",\n      \"name\": \"end_date\",\n      \"label\": \"Tanggal Selesai\",\n      \"required\": true,\n      \"order\": 6\n    },\n    {\n      \"type\": \"number\",\n      \"name\": \"total_days\",\n      \"label\": \"Total Hari\",\n      \"required\": true,\n      \"order\": 7,\n      \"readonly\": true\n    },\n    {\n      \"type\": \"textarea\",\n      \"name\": \"reason\",\n      \"label\": \"Alasan Pengajuan Cuti\",\n      \"required\": true,\n      \"order\": 8\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/forms",
+              "host": ["{{base_url}}"],
+              "path": ["forms"]
+            }
+          }
+        },
+        {
+          "name": "Create Student Registration (Multi-Step)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Student Registration Form\",\n  \"description\": \"Form pendaftaran siswa baru - 4 langkah wizard\",\n  \"type\": \"FORM_TYPE_MULTI_PAGE\",\n  \"pages\": [\n    {\n      \"title\": \"Data Pribadi\",\n      \"order\": 1,\n      \"fields\": [\n        {\"type\": \"textbox\", \"name\": \"full_name\", \"label\": \"Nama Lengkap\", \"required\": true, \"order\": 1},\n        {\"type\": \"textbox\", \"name\": \"nickname\", \"label\": \"Nama Panggilan\", \"required\": false, \"order\": 2},\n        {\"type\": \"textbox\", \"name\": \"nisn\", \"label\": \"NISN\", \"required\": true, \"order\": 3, \"validations\": {\"pattern\": \"^[0-9]{10}$\"}},\n        {\"type\": \"date\", \"name\": \"birth_date\", \"label\": \"Tanggal Lahir\", \"required\": true, \"order\": 4},\n        {\"type\": \"radio\", \"name\": \"gender\", \"label\": \"Jenis Kelamin\", \"required\": true, \"order\": 5, \"choices\": [\"Laki-laki\", \"Perempuan\"]},\n        {\"type\": \"dropdown\", \"name\": \"religion\", \"label\": \"Agama\", \"required\": true, \"order\": 6, \"choices\": [\"Islam\", \"Kristen Protestan\", \"Kristen Katolik\", \"Hindu\", \"Buddha\", \"Konghucu\"]}\n      ]\n    },\n    {\n      \"title\": \"Data Orang Tua\",\n      \"order\": 2,\n      \"fields\": [\n        {\"type\": \"textbox\", \"name\": \"father_name\", \"label\": \"Nama Ayah\", \"required\": true, \"order\": 1},\n        {\"type\": \"dropdown\", \"name\": \"father_occupation\", \"label\": \"Pekerjaan Ayah\", \"required\": true, \"order\": 2, \"choices\": [\"PNS\", \"Swasta\", \"Wiraswasta\", \"Petani\", \"Lainnya\"]},\n        {\"type\": \"textbox\", \"name\": \"mother_name\", \"label\": \"Nama Ibu\", \"required\": true, \"order\": 3},\n        {\"type\": \"dropdown\", \"name\": \"mother_occupation\", \"label\": \"Pekerjaan Ibu\", \"required\": true, \"order\": 4, \"choices\": [\"PNS\", \"Swasta\", \"Wiraswasta\", \"Ibu Rumah Tangga\", \"Lainnya\"]}\n      ]\n    },\n    {\n      \"title\": \"Data Akademik\",\n      \"order\": 3,\n      \"fields\": [\n        {\"type\": \"textbox\", \"name\": \"previous_school\", \"label\": \"Sekolah Asal\", \"required\": true, \"order\": 1},\n        {\"type\": \"number\", \"name\": \"un_score\", \"label\": \"Nilai UN\", \"required\": true, \"order\": 2, \"validations\": {\"min_value\": \"0\", \"max_value\": \"100\"}},\n        {\"type\": \"dropdown\", \"name\": \"preferred_major\", \"label\": \"Jurusan Diminati\", \"required\": true, \"order\": 3, \"choices\": [\"IPA\", \"IPS\", \"Bahasa\"]}\n      ]\n    },\n    {\n      \"title\": \"Dokumen\",\n      \"order\": 4,\n      \"fields\": [\n        {\"type\": \"file\", \"name\": \"student_photo\", \"label\": \"Foto Siswa\", \"required\": true, \"order\": 1},\n        {\"type\": \"file\", \"name\": \"birth_certificate\", \"label\": \"Akta Kelahiran\", \"required\": true, \"order\": 2},\n        {\"type\": \"checkbox\", \"name\": \"agreement\", \"label\": \"Saya menyatakan data benar\", \"required\": true, \"order\": 3}\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/forms",
+              "host": ["{{base_url}}"],
+              "path": ["forms"]
+            }
+          }
+        },
+        {
+          "name": "List All Forms",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/forms?page=1&page_size=10",
+              "host": ["{{base_url}}"],
+              "path": ["forms"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "10"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Form by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/forms/{{form_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["forms", "{{form_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Publish Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"version\": \"1.0.0\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/forms/{{form_id}}/publish",
+              "host": ["{{base_url}}"],
+              "path": ["forms", "{{form_id}}", "publish"]
+            }
+          }
+        },
+        {
+          "name": "Get Form Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/forms/{{form_id}}/analytics?start_date=1704067200&end_date=1706745600&interval=day",
+              "host": ["{{base_url}}"],
+              "path": ["forms", "{{form_id}}", "analytics"],
+              "query": [
+                {"key": "start_date", "value": "1704067200"},
+                {"key": "end_date", "value": "1706745600"},
+                {"key": "interval", "value": "day"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Submissions",
+      "item": [
+        {
+          "name": "Create Submission - Contact Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"form_id\": \"{{form_id}}\",\n  \"data\": {\n    \"fullname\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"phone\": \"+1 (555) 123-4567\",\n    \"subject\": \"Technical Support\",\n    \"message\": \"Hello, I'm experiencing an issue with your product. The application crashes when I try to export data to CSV format.\"\n  },\n  \"time_spent\": 120\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/forms/{{form_id}}/submissions",
+              "host": ["{{base_url}}"],
+              "path": ["forms", "{{form_id}}", "submissions"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Response has submission id\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.submission.id).to.exist;",
+                  "    pm.collectionVariables.set(\"submission_id\", jsonData.submission.id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Submission - Leave Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"form_id\": \"{{form_id}}\",\n  \"data\": {\n    \"employee_name\": \"Jane Smith\",\n    \"employee_id\": \"1234567890123456\",\n    \"department\": \"IT\",\n    \"leave_type\": \"Annual Leave (Cuti Tahunan)\",\n    \"start_date\": \"2024-04-01\",\n    \"end_date\": \"2024-04-05\",\n    \"total_days\": 5,\n    \"reason\": \"Butuh istirahat untuk pemulihan kesehatan dan waktu bersama keluarga\"\n  },\n  \"time_spent\": 90\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/forms/{{form_id}}/submissions",
+              "host": ["{{base_url}}"],
+              "path": ["forms", "{{form_id}}", "submissions"]
+            }
+          }
+        },
+        {
+          "name": "List Submissions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/forms/{{form_id}}/submissions?page=1&page_size=20&status=SUBMISSION_STATUS_SUBMITTED",
+              "host": ["{{base_url}}"],
+              "path": ["forms", "{{form_id}}", "submissions"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "20"},
+                {"key": "status", "value": "SUBMISSION_STATUS_SUBMITTED"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Submission Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SUBMISSION_STATUS_APPROVED\",\n  \"is_read\": true,\n  \"notes\": \"Approved by manager\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/submissions/{{submission_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["submissions", "{{submission_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Submission Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/forms/{{form_id}}/submissions/stats?start_date=1704067200&end_date=1706745600",
+              "host": ["{{base_url}}"],
+              "path": ["forms", "{{form_id}}", "submissions", "stats"],
+              "query": [
+                {"key": "start_date", "value": "1704067200"},
+                {"key": "end_date", "value": "1706745600"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Submissions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"form_id\": \"{{form_id}}\",\n  \"format\": \"excel\",\n  \"start_date\": 1704067200,\n  \"end_date\": 1706745600,\n  \"fields\": [\"fullname\", \"email\", \"subject\", \"submitted_at\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/forms/{{form_id}}/submissions/export",
+              "host": ["{{base_url}}"],
+              "path": ["forms", "{{form_id}}", "submissions", "export"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Buffers (No-Code)",
+      "item": [
+        {
+          "name": "Create Buffer Definition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Employee Performance Summary\",\n  \"description\": \"Summary of employee leave and performance metrics\",\n  \"created_by\": \"user@company.com\",\n  \"source_forms\": [\n    {\n      \"form_id\": \"{{form_id}}\",\n      \"alias\": \"leave\",\n      \"join_type\": \"left\"\n    }\n  ],\n  \"partition_enabled\": true,\n  \"partition_field\": \"created_at\",\n  \"refresh_schedule\": \"0 2 * * *\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/buffers",
+              "host": ["{{base_url}}"],
+              "path": ["buffers"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Response has buffer id\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.buffer_id).to.exist;",
+                  "    pm.collectionVariables.set(\"buffer_id\", jsonData.buffer_id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Source Column",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"column_name\": \"employee_id\",\n  \"column_label\": \"Employee ID\",\n  \"column_category\": \"source\",\n  \"data_type\": \"VARCHAR\",\n  \"source_form_id\": \"{{form_id}}\",\n  \"source_field_name\": \"employee_id\",\n  \"is_indexed\": true,\n  \"is_searchable\": true,\n  \"display_order\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/buffers/{{buffer_id}}/columns",
+              "host": ["{{base_url}}"],
+              "path": ["buffers", "{{buffer_id}}", "columns"]
+            }
+          }
+        },
+        {
+          "name": "Add Aggregate Column",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"column_name\": \"total_leave_days\",\n  \"column_label\": \"Total Leave Days\",\n  \"column_category\": \"aggregate\",\n  \"data_type\": \"INT\",\n  \"source_form_id\": \"{{form_id}}\",\n  \"source_field_name\": \"total_days\",\n  \"aggregation_function\": \"SUM\",\n  \"display_order\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/buffers/{{buffer_id}}/columns",
+              "host": ["{{base_url}}"],
+              "path": ["buffers", "{{buffer_id}}", "columns"]
+            }
+          }
+        },
+        {
+          "name": "Add Calculated Column",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"column_name\": \"leave_utilization\",\n  \"column_label\": \"Leave Utilization %\",\n  \"column_category\": \"calculated\",\n  \"data_type\": \"DECIMAL(5,2)\",\n  \"calculation_formula\": \"(total_leave_days / 12) * 100\",\n  \"calculation_dependencies\": [\"total_leave_days\"],\n  \"display_order\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/buffers/{{buffer_id}}/columns/calculated",
+              "host": ["{{base_url}}"],
+              "path": ["buffers", "{{buffer_id}}", "columns", "calculated"]
+            }
+          }
+        },
+        {
+          "name": "Generate Buffer Table",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buffers/{{buffer_id}}/generate",
+              "host": ["{{base_url}}"],
+              "path": ["buffers", "{{buffer_id}}", "generate"]
+            }
+          }
+        },
+        {
+          "name": "Populate Buffer Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batch_size\": 10000,\n  \"mode\": \"full\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/buffers/{{buffer_id}}/populate",
+              "host": ["{{base_url}}"],
+              "path": ["buffers", "{{buffer_id}}", "populate"]
+            }
+          }
+        },
+        {
+          "name": "Query Buffer Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/buffers/{{buffer_id}}/data?page=1&page_size=100&sort=total_leave_days&order=desc",
+              "host": ["{{base_url}}"],
+              "path": ["buffers", "{{buffer_id}}", "data"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "100"},
+                {"key": "sort", "value": "total_leave_days"},
+                {"key": "order", "value": "desc"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Buffer Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/buffers/{{buffer_id}}/stats",
+              "host": ["{{base_url}}"],
+              "path": ["buffers", "{{buffer_id}}", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Buffer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buffers/{{buffer_id}}/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["buffers", "{{buffer_id}}", "refresh"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Charts & Dashboards",
+      "item": [
+        {
+          "name": "Create Chart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Leave Submissions by Department\",\n  \"description\": \"Distribution of leave submissions by department\",\n  \"chart_type\": \"pie\",\n  \"source_type\": \"buffer\",\n  \"source_id\": \"{{buffer_id}}\",\n  \"title\": \"Leave by Department\",\n  \"x_axis_field\": \"department\",\n  \"y_axis_fields\": [\"COUNT(*)\"],\n  \"filters\": {},\n  \"refresh_interval\": 900,\n  \"colors\": [\"#FF6384\", \"#36A2EB\", \"#FFCE56\", \"#4BC0C0\"],\n  \"show_legend\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/charts",
+              "host": ["{{base_url}}"],
+              "path": ["charts"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Response has chart id\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.chart_id).to.exist;",
+                  "    pm.collectionVariables.set(\"chart_id\", jsonData.chart_id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Chart Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/charts/{{chart_id}}/data",
+              "host": ["{{base_url}}"],
+              "path": ["charts", "{{chart_id}}", "data"]
+            }
+          }
+        },
+        {
+          "name": "Create Dashboard",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Employee Performance Dashboard\",\n  \"description\": \"Real-time employee metrics dashboard\",\n  \"layout_config\": {\n    \"widgets\": [\n      {\n        \"id\": \"widget_metric_1\",\n        \"type\": \"metric\",\n        \"title\": \"Total Employees\",\n        \"config\": {\n          \"source\": \"buffer\",\n          \"buffer_config_id\": \"{{buffer_id}}\",\n          \"metric\": \"COUNT(DISTINCT employee_id)\",\n          \"position\": {\"x\": 0, \"y\": 0, \"w\": 3, \"h\": 2}\n        }\n      },\n      {\n        \"id\": \"widget_chart_1\",\n        \"type\": \"chart\",\n        \"title\": \"By Department\",\n        \"config\": {\n          \"chart_config_id\": \"{{chart_id}}\",\n          \"position\": {\"x\": 3, \"y\": 0, \"w\": 6, \"h\": 4}\n        }\n      },\n      {\n        \"id\": \"widget_table_1\",\n        \"type\": \"table\",\n        \"title\": \"Employee List\",\n        \"config\": {\n          \"source\": \"buffer\",\n          \"buffer_config_id\": \"{{buffer_id}}\",\n          \"columns\": [\"employee_name\", \"department\", \"total_leave_days\"],\n          \"sortable\": true,\n          \"position\": {\"x\": 0, \"y\": 4, \"w\": 12, \"h\": 6}\n        }\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dashboards",
+              "host": ["{{base_url}}"],
+              "path": ["dashboards"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Response has dashboard id\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.dashboard.id).to.exist;",
+                  "    pm.collectionVariables.set(\"dashboard_id\", jsonData.dashboard.id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Dashboard with Live Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dashboards/{{dashboard_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["dashboards", "{{dashboard_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/../health",
+              "host": ["{{base_url}}", ".."],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

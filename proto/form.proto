@@ -1,0 +1,678 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "github.com/remake/shared/pb";
+
+// ===== FORMS API (Similar to JotForm) =====
+
+// Form types
+enum FormType {
+    FORM_TYPE_UNSPECIFIED = 0;
+    FORM_TYPE_CLASSIC = 1;      // Single page form
+    FORM_TYPE_MULTI_PAGE = 2;   // Multi-step form
+    FORM_TYPE_POPUP = 3;        // Popup form
+    FORM_TYPE_EMBED = 4;        // Embedded form
+}
+
+// Form status
+enum FormStatus {
+    FORM_STATUS_UNSPECIFIED = 0;
+    FORM_STATUS_DRAFT = 1;
+    FORM_STATUS_PUBLISHED = 2;
+    FORM_STATUS_ARCHIVED = 3;
+    FORM_STATUS_DELETED = 4;
+}
+
+// Form privacy settings
+enum FormPrivacy {
+    FORM_PRIVACY_UNSPECIFIED = 0;
+    FORM_PRIVACY_PUBLIC = 1;
+    FORM_PRIVACY_PRIVATE = 2;
+    FORM_PRIVACY_PASSWORD = 3;
+}
+
+// Form configuration
+message FormConfig {
+    string language = 1;
+    bool show_progress_bar = 2;
+    bool show_page_transitions = 3;
+    bool auto_save = 4;
+    bool allow_backwards = 5;
+    string submit_action = 6;         // "show_message", "redirect", "close"
+    string redirect_url = 7;
+    string thank_you_message = 8;
+    bool hide_form_nav = 9;
+    bool show_print_button = 10;
+    bool show_reset_button = 11;
+    bool show_required_mark = 12;
+    bool validate_on_focus_lost = 13;
+    int32 auto_close_timer = 14;      // Seconds before auto-close
+}
+
+// Form limits
+message FormLimits {
+    bool limit_submissions = 1;
+    int32 max_submissions = 2;
+    string limit_message = 3;
+    bool disable_form_on_limit = 4;
+    bool schedule_form = 5;
+    int64 start_date = 6;
+    int64 end_date = 7;
+    bool require_login = 8;
+    bool limit_one_per_user = 9;
+    bool prevent_duplicate_submission = 10;
+}
+
+// Form notifications
+message FormNotification {
+    string id = 1;
+    string name = 2;
+    repeated string emails = 3;
+    string subject = 4;
+    string message = 5;
+    string sender_email = 6;
+    string sender_name = 7;
+    bool reply_to = 8;
+    bool attach_pdf = 9;
+    repeated string conditions = 10;  // Conditional logic
+}
+
+// Form integrations
+message FormIntegration {
+    string id = 1;
+    string name = 2;           // "stripe", "paypal", "google_sheets", etc.
+    map<string, string> settings = 3;
+    bool enabled = 4;
+}
+
+// Form field
+message FormField {
+    string id = 1;
+    string type = 2;           // "textbox", "email", "textarea", "dropdown", etc.
+    string name = 3;
+    string label = 4;
+    string sub_label = 5;
+    string placeholder = 6;
+    string default_value = 7;
+    bool required = 8;
+    bool hidden = 9;
+    bool disabled = 10;
+    int32 order = 11;
+    int32 col_span = 12;       // Column span (1-12)
+    map<string, string> options = 13;  // For select fields
+    repeated string choices = 14;      // Choice options
+    map<string, string> validations = 15;
+    string validation_message = 16;
+    string conditional_logic = 17;     // Show/hide conditions
+    string calculation = 18;           // For calculation fields
+}
+
+// Form page (for multi-page forms)
+message FormPage {
+    string id = 1;
+    string title = 2;
+    string description = 3;
+    int32 order = 4;
+    repeated FormField fields = 5;
+    bool optional = 6;
+}
+
+// Form theme/styling
+message FormTheme {
+    string background_color = 1;
+    string form_background = 2;
+    string text_color = 3;
+    string label_color = 4;
+    string field_background = 5;
+    string button_color = 6;
+    string button_text_color = 7;
+    string font_family = 8;
+    string font_size = 9;
+    string border_color = 10;
+    string border_radius = 11;
+    bool show_shadows = 12;
+}
+
+// Form definition
+message Form {
+    string id = 1;
+    string title = 2;
+    string description = 3;
+    string table_name = 4;
+    FormType type = 5;
+    FormStatus status = 6;
+    FormPrivacy privacy = 7;
+    string password = 8;
+    string language = 9;
+    FormConfig config = 10;
+    FormLimits limits = 11;
+    repeated FormNotification notifications = 12;
+    repeated FormIntegration integrations = 13;
+    repeated FormField fields = 14;
+    repeated FormPage pages = 15;
+    FormTheme theme = 16;
+    string category = 17;
+    repeated string tags = 18;
+    string folder_id = 19;
+    string owner_id = 20;
+    bool is_template = 21;
+    int64 created_at = 22;
+    int64 updated_at = 23;
+    int64 published_at = 24;
+    int32 submission_count = 25;
+    int32 view_count = 26;
+    double completion_rate = 27;
+    int32 avg_time = 28;           // Average completion time in seconds
+    string last_submission = 29;
+}
+
+// ===== REQUESTS =====
+
+message CreateFormRequest {
+    string title = 1;
+    string description = 2;
+    FormType type = 3;
+    FormConfig config = 4;
+    FormLimits limits = 5;
+    repeated FormField fields = 6;
+    repeated FormPage pages = 7;
+    FormTheme theme = 8;
+    string category = 9;
+    repeated string tags = 10;
+    string folder_id = 11;
+}
+
+message UpdateFormRequest {
+    string id = 1;
+    string title = 2;
+    string description = 3;
+    FormType type = 4;
+    FormConfig config = 5;
+    FormLimits limits = 6;
+    repeated FormField fields = 7;
+    repeated FormPage pages = 8;
+    FormTheme theme = 9;
+    FormStatus status = 10;
+    FormPrivacy privacy = 11;
+    string category = 12;
+    repeated string tags = 13;
+}
+
+message GetFormRequest {
+    string id = 1;
+}
+
+message DeleteFormRequest {
+    string id = 1;
+}
+
+message ListFormsRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+    string search = 3;
+    FormStatus status = 4;
+    string category = 5;
+    string folder_id = 6;
+    repeated string tags = 7;
+    int64 start_date = 8;
+    int64 end_date = 9;
+    string order_by = 10;         // "created_at", "title", "submissions"
+    string order_direction = 11;  // "asc", "desc"
+}
+
+message CloneFormRequest {
+    string id = 1;
+    string new_title = 2;
+}
+
+message PublishFormRequest {
+    string id = 1;
+}
+
+message UnpublishFormRequest {
+    string id = 1;
+}
+
+// ===== SUBMISSIONS API =====
+
+message Submission {
+    string id = 1;
+    string form_id = 2;
+    map<string, string> data = 3;
+    string status = 4;              // "new", "approved", "rejected", "pending"
+    bool is_read = 5;
+    bool is_flagged = 6;
+    string notes = 7;
+    string ip_address = 8;
+    string user_agent = 9;
+    string referer = 10;
+    int32 time_spent = 11;          // Seconds
+    string browser = 12;
+    string device = 13;
+    string platform = 14;
+    string country = 15;
+    string city = 16;
+    int64 submitted_at = 17;
+    int64 updated_at = 18;
+    string updated_by = 19;
+}
+
+message CreateSubmissionRequest {
+    string form_id = 1;
+    map<string, string> data = 2;
+    string ip_address = 3;
+    string user_agent = 4;
+    int32 time_spent = 5;
+}
+
+message UpdateSubmissionRequest {
+    string id = 1;
+    map<string, string> data = 2;
+    string status = 3;
+    bool is_read = 4;
+    bool is_flagged = 5;
+    string notes = 6;
+}
+
+message GetSubmissionRequest {
+    string id = 1;
+}
+
+message DeleteSubmissionRequest {
+    string id = 1;
+}
+
+message ListSubmissionsRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+    string form_id = 3;
+    string status = 4;
+    bool is_read = 5;
+    bool is_flagged = 6;
+    int64 start_date = 7;
+    int64 end_date = 8;
+    map<string, string> filters = 9;  // Field-based filters
+    string order_by = 10;
+    string order_direction = 11;
+}
+
+message BulkSubmissionsRequest {
+    string form_id = 1;
+    repeated CreateSubmissionRequest submissions = 2;
+}
+
+message UpdateSubmissionsStatusRequest {
+    repeated string submission_ids = 1;
+    string status = 2;
+}
+
+// ===== REPORTS API =====
+
+message Report {
+    string id = 1;
+    string form_id = 2;
+    string title = 3;
+    string type = 4;                // "grid", "chart", "stats", "calendar"
+    ReportConfig config = 5;
+    bool is_public = 6;
+    string public_url = 7;
+    bool enabled = 8;
+    int64 created_at = 9;
+    int64 updated_at = 10;
+}
+
+message ReportConfig {
+    repeated string fields = 1;
+    repeated ReportFilter filters = 2;
+    repeated ReportGroup group_by = 3;
+    ReportSort sort = 4;
+    ReportChart chart = 5;
+    int64 start_date = 6;
+    int64 end_date = 7;
+    int32 limit = 8;
+}
+
+message ReportFilter {
+    string field = 1;
+    string operator = 2;            // "equals", "contains", "greater_than", etc.
+    string value = 3;
+}
+
+message ReportGroup {
+    string field = 1;
+    string interval = 2;            // "day", "week", "month", "year"
+}
+
+message ReportSort {
+    string field = 1;
+    string direction = 2;           // "asc", "desc"
+}
+
+message ReportChart {
+    string type = 1;                // "bar", "line", "pie", "area"
+    string x_field = 2;
+    repeated string y_fields = 3;
+}
+
+message CreateReportRequest {
+    string form_id = 1;
+    string title = 2;
+    string type = 3;
+    ReportConfig config = 4;
+    bool is_public = 5;
+}
+
+message UpdateReportRequest {
+    string id = 1;
+    string title = 2;
+    ReportConfig config = 3;
+    bool is_public = 4;
+    bool enabled = 5;
+}
+
+message GetReportRequest {
+    string id = 1;
+}
+
+message DeleteReportRequest {
+    string id = 1;
+}
+
+message ListReportsRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+    string form_id = 3;
+    bool enabled_only = 4;
+}
+
+message GenerateReportRequest {
+    string report_id = 1;
+    string format = 2;              // "pdf", "excel", "csv", "html"
+    int64 start_date = 3;
+    int64 end_date = 4;
+}
+
+// ===== WEBHOOKS API =====
+
+message Webhook {
+    string id = 1;
+    string form_id = 2;
+    string url = 3;
+    string event = 4;               // "submission_created", "submission_updated", "form_published"
+    bool enabled = 5;
+    string secret = 6;
+    map<string, string> headers = 7;
+    int32 retry_count = 8;
+    int32 timeout = 9;
+    int64 created_at = 10;
+    int64 last_triggered = 11;
+    int32 success_count = 12;
+    int32 failure_count = 13;
+}
+
+message CreateWebhookRequest {
+    string form_id = 1;
+    string url = 2;
+    string event = 3;
+    string secret = 4;
+    map<string, string> headers = 5;
+}
+
+message UpdateWebhookRequest {
+    string id = 1;
+    string url = 2;
+    bool enabled = 3;
+    string secret = 4;
+}
+
+message DeleteWebhookRequest {
+    string id = 1;
+}
+
+message ListWebhooksRequest {
+    string form_id = 1;
+    bool enabled_only = 2;
+}
+
+message TestWebhookRequest {
+    string id = 1;
+}
+
+// ===== FOLDERS API =====
+
+message Folder {
+    string id = 1;
+    string name = 2;
+    string parent_id = 3;
+    string owner_id = 4;
+    int32 form_count = 5;
+    int64 created_at = 6;
+    int64 updated_at = 7;
+}
+
+message CreateFolderRequest {
+    string name = 1;
+    string parent_id = 2;
+}
+
+message UpdateFolderRequest {
+    string id = 1;
+    string name = 2;
+    string parent_id = 3;
+}
+
+message DeleteFolderRequest {
+    string id = 1;
+}
+
+message ListFoldersRequest {
+    string parent_id = 1;
+}
+
+// ===== RESPONSES =====
+
+message FormResponse {
+    bool success = 1;
+    string message = 2;
+    Form form = 3;
+}
+
+message FormsListResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Form forms = 3;
+    int32 total = 4;
+    int32 page = 5;
+    int32 page_size = 6;
+    int32 total_pages = 7;
+}
+
+message SubmissionResponse {
+    bool success = 1;
+    string message = 2;
+    Submission submission = 3;
+}
+
+message SubmissionsListResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Submission submissions = 3;
+    int32 total = 4;
+    int32 page = 5;
+    int32 page_size = 6;
+    int32 total_pages = 7;
+}
+
+message ReportResponse {
+    bool success = 1;
+    string message = 2;
+    Report report = 3;
+}
+
+message ReportsListResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Report reports = 3;
+    int32 total = 4;
+    int32 page = 5;
+    int32 page_size = 6;
+}
+
+message GeneratedReportResponse {
+    bool success = 1;
+    string message = 2;
+    bytes data = 3;
+    string download_url = 4;
+    string format = 5;
+    int64 expires_at = 6;
+    int32 total_records = 7;
+}
+
+message WebhookResponse {
+    bool success = 1;
+    string message = 2;
+    Webhook webhook = 3;
+}
+
+message WebhooksListResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Webhook webhooks = 3;
+}
+
+message FolderResponse {
+    bool success = 1;
+    string message = 2;
+    Folder folder = 3;
+}
+
+message FoldersListResponse {
+    bool success = 1;
+    string message = 2;
+    repeated Folder folders = 3;
+}
+
+message EmptyResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+// ===== ANALYTICS =====
+
+message FormAnalytics {
+    string form_id = 1;
+    int32 total_views = 2;
+    int32 total_submissions = 3;
+    double conversion_rate = 4;
+    double avg_completion_time = 5;
+    int32 drop_offs = 6;
+    map<string, int32> field_drop_offs = 7;
+    map<string, int32> submissions_by_date = 8;
+    map<string, int32> submissions_by_country = 9;
+    map<string, int32> submissions_by_device = 10;
+    map<string, int32> submissions_by_browser = 11;
+}
+
+message GetAnalyticsRequest {
+    string form_id = 1;
+    int64 start_date = 2;
+    int64 end_date = 3;
+    string interval = 4;            // "day", "week", "month"
+}
+
+message AnalyticsResponse {
+    bool success = 1;
+    string message = 2;
+    FormAnalytics analytics = 3;
+}
+
+// ===== SERVICES =====
+
+service FormService {
+    // Form management
+    rpc CreateForm(CreateFormRequest) returns (FormResponse);
+    rpc GetForm(GetFormRequest) returns (FormResponse);
+    rpc UpdateForm(UpdateFormRequest) returns (FormResponse);
+    rpc DeleteForm(DeleteFormRequest) returns (EmptyResponse);
+    rpc ListForms(ListFormsRequest) returns (FormsListResponse);
+    rpc CloneForm(CloneFormRequest) returns (FormResponse);
+    rpc PublishForm(PublishFormRequest) returns (FormResponse);
+    rpc UnpublishForm(UnpublishFormRequest) returns (EmptyResponse);
+    rpc GetFormContent(GetFormRequest) returns (FormResponse);  // Get embeddable form HTML
+    rpc GetFormAnalytics(GetAnalyticsRequest) returns (AnalyticsResponse);
+}
+
+service SubmissionService {
+    // Submission management
+    rpc CreateSubmission(CreateSubmissionRequest) returns (SubmissionResponse);
+    rpc GetSubmission(GetSubmissionRequest) returns (SubmissionResponse);
+    rpc UpdateSubmission(UpdateSubmissionRequest) returns (SubmissionResponse);
+    rpc DeleteSubmission(DeleteSubmissionRequest) returns (EmptyResponse);
+    rpc ListSubmissions(ListSubmissionsRequest) returns (SubmissionsListResponse);
+    rpc BulkCreateSubmissions(BulkSubmissionsRequest) returns (SubmissionsListResponse);
+    rpc UpdateSubmissionsStatus(UpdateSubmissionsStatusRequest) returns (EmptyResponse);
+    rpc GetSubmissionStats(GetSubmissionStatsRequest) returns (SubmissionStatsResponse);
+    rpc ExportSubmissions(ExportSubmissionsRequest) returns (GeneratedReportResponse);
+}
+
+service ReportingService {
+    // Report management
+    rpc CreateReport(CreateReportRequest) returns (ReportResponse);
+    rpc GetReport(GetReportRequest) returns (ReportResponse);
+    rpc UpdateReport(UpdateReportRequest) returns (ReportResponse);
+    rpc DeleteReport(DeleteReportRequest) returns (EmptyResponse);
+    rpc ListReports(ListReportsRequest) returns (ReportsListResponse);
+    rpc GenerateReport(GenerateReportRequest) returns (GeneratedReportResponse);
+    
+    // Webhooks
+    rpc CreateWebhook(CreateWebhookRequest) returns (WebhookResponse);
+    rpc GetWebhook(GetReportRequest) returns (WebhookResponse);
+    rpc UpdateWebhook(UpdateWebhookRequest) returns (WebhookResponse);
+    rpc DeleteWebhook(DeleteWebhookRequest) returns (EmptyResponse);
+    rpc ListWebhooks(ListWebhooksRequest) returns (WebhooksListResponse);
+    rpc TestWebhook(TestWebhookRequest) returns (EmptyResponse);
+    
+    // Folders
+    rpc CreateFolder(CreateFolderRequest) returns (FolderResponse);
+    rpc GetFolder(GetReportRequest) returns (FolderResponse);
+    rpc UpdateFolder(UpdateFolderRequest) returns (FolderResponse);
+    rpc DeleteFolder(DeleteFolderRequest) returns (EmptyResponse);
+    rpc ListFolders(ListFoldersRequest) returns (FoldersListResponse);
+    
+    // Analytics
+    rpc GetAnalytics(GetAnalyticsRequest) returns (AnalyticsResponse);
+}
+
+// ===== COMMON =====
+
+message GetSubmissionStatsRequest {
+    string form_id = 1;
+    int64 start_date = 2;
+    int64 end_date = 3;
+}
+
+message SubmissionStats {
+    int32 total = 1;
+    int32 new = 2;
+    int32 approved = 3;
+    int32 rejected = 4;
+    int32 pending = 5;
+    double avg_completion_time = 6;
+    map<string, int32> by_date = 7;
+    map<string, int32> by_status = 8;
+}
+
+message SubmissionStatsResponse {
+    bool success = 1;
+    string message = 2;
+    SubmissionStats stats = 3;
+}
+
+message ExportSubmissionsRequest {
+    string form_id = 1;
+    string format = 2;              // "csv", "excel", "pdf", "json"
+    int64 start_date = 3;
+    int64 end_date = 4;
+    repeated string fields = 5;
+}

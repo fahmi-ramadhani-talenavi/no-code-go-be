@@ -1,0 +1,16 @@
+module github.com/remake/services/reporting-service
+
+go 1.21
+
+require (
+	github.com/go-sql-driver/mysql v1.7.1
+	github.com/golang/protobuf v1.5.3
+	github.com/google/uuid v1.5.0
+	github.com/lib/pq v1.10.9
+	github.com/remake/shared v0.0.0
+	github.com/sirupsen/logrus v1.9.3
+	google.golang.org/grpc v1.60.1
+	google.golang.org/protobuf v1.32.0
+)
+
+replace github.com/remake/shared => ../../shared
